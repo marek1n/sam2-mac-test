@@ -7,7 +7,7 @@ import gradio as gr
 from ultralytics import SAM
 
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
-MODEL = SAM("sam2.1_t.pt")
+MODEL = SAM("sam2.1_b.pt")
 
 # Colors
 MASK_COLOR = np.array([0, 120, 255])
