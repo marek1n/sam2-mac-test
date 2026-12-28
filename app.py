@@ -43,13 +43,15 @@ def run_sam(image, points, labels):
         return image
     # Wrap in extra list so all points refer to ONE object
     results = MODEL(
-        image,
+        # image,
+        image[..., ::-1].copy(), # Ultralytics expects BGR for arrays, so the model sees red and blue swapped
         points=[points],
         labels=[labels],
         device=DEVICE,
     )
     if results and results[0].masks is not None:
         mask = results[0].masks.data[0].cpu().numpy()
+        cv2.imwrite("mask.png", (mask > 0).astype(np.uint8) * 255)
         return apply_mask(image, mask)
     return image
 
